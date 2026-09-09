@@ -1,6 +1,6 @@
 {
     "name": "infokub/auth",
-    "description": "Infokub auth and security tools",
+    "description": "Infokub authentication library (JWT, OAuth)",
     "type": "library",
     "autoload": {
         "psr-4": {
@@ -8,6 +8,8 @@
         }
     },
     "require": {
-        "php": "^8.3"
+        "php": "^8.3",
+        "infokub/http": "^1.0",
+        "firebase/php-jwt": "^6.0"
     }
 }
