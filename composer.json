@@ -1,0 +1,13 @@
+{
+    "name": "infokub/auth",
+    "description": "Infokub auth and security tools",
+    "type": "library",
+    "autoload": {
+        "psr-4": {
+            "Infokub\\Auth\\": "src/"
+        }
+    },
+    "require": {
+        "php": "^8.3"
+    }
+}
