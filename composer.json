@@ -10,6 +10,6 @@
     "require": {
         "php": "^8.3",
         "infokub/http": "^1.0",
-        "firebase/php-jwt": "^6.0"
+        "firebase/php-jwt": "^7.1"
     }
 }
