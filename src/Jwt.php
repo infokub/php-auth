@@ -1,9 +1,10 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Infokub\Auth;
 
-use Firebase\JWT\JWT;
+use Firebase\JWT\JWT as FirebaseJWT;
 use Firebase\JWT\Key;
 use Firebase\JWT\ExpiredException;
 use Firebase\JWT\SignatureInvalidException;
@@ -22,20 +23,32 @@ final class Jwt
     public function create(array $data): string
     {
         $issuedAt = time();
+
         $payload = array_merge($data, [
             'iss' => $this->issuer,
             'iat' => $issuedAt,
             'exp' => $issuedAt + $this->expireSeconds,
         ]);
 
-        return JWT::encode($payload, $this->secret, 'HS256');
+        return FirebaseJWT::encode(
+            $payload,
+            $this->secret,
+            'HS256'
+        );
     }
 
     /** Décode et valide un JWT, retourne l'objet payload. */
-    public static function validate(string $token, string $secret, bool $asArray = false): object|array
-    {
+    public static function validate(
+        string $token,
+        string $secret,
+        bool $asArray = false
+    ): object|array {
         try {
-            $obj = JWT::decode($token, new Key($secret, 'HS256'));
+            $obj = FirebaseJWT::decode(
+                $token,
+                new Key($secret, 'HS256')
+            );
+
             return $asArray ? (array) $obj : $obj;
         } catch (ExpiredException $e) {
             throw new JwtException('Token expiré', 401);
@@ -56,7 +69,12 @@ final class Jwt
     public function refresh(object $decoded): string
     {
         $data = (array) $decoded;
-        unset($data['iat'], $data['exp'], $data['nbf']);
+
+        unset(
+            $data['iat'],
+            $data['exp'],
+            $data['nbf']
+        );
 
         return $this->create($data);
     }
